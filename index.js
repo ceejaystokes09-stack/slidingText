@@ -46,6 +46,46 @@ const a = textSlidingElement.animate(
 	}
 );
 
+// Future Update not currently working will replace the logic above for easy use cases
+
+class SlidingTxt{
+	/*
+	@param: textEl - Element, this will assert the text to the elements textContent
+	@param: textOptions - Array, will be an array of type strings to hold the texts in the sliding element
+	@param: config - Object, will config all the options for the textslide, all optional will be predefaulted, all also have functions to change later
+	*/
+	constructor(textEl, textOptions, config){
+		this.textEl = textEl
+		if (! (textEl instanceof Element)){
+			throw new TypeError(`textEl must be type of Element not ${typeof textEl}`)
+		}
+		this.textOptions = textOptions
+		if (!textOptions){
+			throw new TypeError("textOptions must be provided and not of type undefined or null.")
+		}
+		if (!Array.isArray(textOptions)){
+			throw new TypeError(`textOptions must be type of Array not ${typeof textEl}`)
+		}
+
+		if (!config){
+			console.log("WARNING, config Has Not been Used this may result in the design not being how you want, if you wish to remove this warning add \"{}\" as your third parameter to this class ")
+		}
+
+		this.speed = config?.speed ?? 10
+		this.seperator = config?.seperator ?? " • "
+		this.spaceInt = Number(config?.padding) ?? 30 
+		this.pauseOnHover = Boolean(config?.Pausehover) ?? False
+
+	}
+}
+
+
+const testing = new SlidingTxt(
+	document.querySelector(".textSlide"),
+	["Hello", "testing 123 lollllo"],
+	{"speed": 24}
+	)
+
 
 
 
